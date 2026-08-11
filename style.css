@@ -54,10 +54,7 @@ nav ul{
     display:flex;
     justify-content:center;
     list-style:none;
-}
-
-nav ul li{
-    margin:0;
+    gap:20px;
 }
 
 nav ul li a{
@@ -71,7 +68,6 @@ nav ul li a{
 
 nav ul li a:hover{
     background:#00b4d8;
-    color:#fff;
 }
 
 /* ===========================
@@ -112,30 +108,31 @@ section p{
 =========================== */
 .data-table{
     width:100%;
-    border-collapse:collapse;
-    overflow:hidden;
-    border-radius:10px;
 }
 
-.data-table th{
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
     background:#0066ff;
     color:#fff;
     padding:15px;
     text-align:left;
 }
 
-.data-table td{
+td{
     padding:14px;
     border-bottom:1px solid #ddd;
 }
 
-.data-table tbody tr:nth-child(even){
+tbody tr:nth-child(even){
     background:#f8f9fa;
 }
 
-.data-table tbody tr:hover{
+tbody tr:hover{
     background:#dff4ff;
-    transition:.3s;
 }
 
 /* ===========================
@@ -147,12 +144,13 @@ section p{
 }
 
 .form-group{
+    display:flex;
+    flex-direction:column;
+    gap:5px;
     margin-bottom:22px;
 }
 
 label{
-    display:block;
-    margin-bottom:8px;
     font-weight:600;
 }
 
@@ -205,14 +203,21 @@ footer{
 /* ===========================
    Responsive Design
 =========================== */
-@media(max-width:768px){
+@media (max-width:768px){
 
     header h1{
         font-size:2rem;
     }
 
+    /* Navigation */
     nav ul{
         flex-direction:column;
+        align-items:center;
+        gap:0;
+    }
+
+    nav ul li{
+        width:100%;
     }
 
     nav ul li a{
@@ -220,13 +225,23 @@ footer{
         border-top:1px solid rgba(255,255,255,.15);
     }
 
+    /* Container Width */
+    main,
+    .form-container{
+        width:95%;
+        margin:0 auto;
+    }
+
     section{
         padding:25px;
     }
 
+    /* Responsive Table */
     .data-table{
-        display:block;
         overflow-x:auto;
-        white-space:nowrap;
+    }
+
+    table{
+        min-width:600px;
     }
 }
